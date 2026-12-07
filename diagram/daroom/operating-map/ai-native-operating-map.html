@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daroom AI-Native Operating Map</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #fff; width: 297mm; height: 210mm; }
+  svg { display: block; width: 297mm; height: 210mm; }
+  text { font-family: "Helvetica Neue", Helvetica, Arial, "Geeza Pro", "IRANSans", "Vazirmatn", sans-serif; fill: #1A2B32; }
+  .h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.25px; }
+  .sub { font-size: 8.4px; fill: #5A6E77; }
+  .hub { font-size: 15px; font-weight: 700; letter-spacing: 0.8px; fill: #0B6B54; }
+  .lane { font-size: 8.2px; font-weight: 700; letter-spacing: 0.7px; }
+  .btitle { font-size: 8.6px; font-weight: 700; letter-spacing: 0.25px; }
+  .bl { font-size: 6.7px; fill: #3D5158; }
+  .blb { font-size: 6.7px; font-weight: 600; fill: #3D5158; }
+  .chip { font-size: 6.6px; font-weight: 600; }
+  .stitle { font-size: 6.5px; font-weight: 700; letter-spacing: 0.55px; }
+  .lbl { font-size: 6.2px; fill: #44565E; }
+  .foot { font-size: 6.1px; fill: #7A8B94; }
+  .fa { font-size: 8.2px; font-weight: 700; }
+  .conn { fill: none; stroke: #44565E; stroke-width: 0.95; }
+  .conns { fill: none; stroke: #7A8B94; stroke-width: 0.85; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 841.89 595.28" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M0,1 L7,4 L0,7 z" fill="#44565E"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M0,1 L7,4 L0,7 z" fill="#0E8F6F"/>
+    </marker>
+    <marker id="ao" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M0,1 L7,4 L0,7 z" fill="#C2681A"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M0,1 L7,4 L0,7 z" fill="#1B5FA8"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M0,1 L7,4 L0,7 z" fill="#B3261E"/>
+    </marker>
+    <clipPath id="col1"><rect x="36" y="122" width="246" height="398" rx="6"/></clipPath>
+    <clipPath id="col2"><rect x="298" y="122" width="246" height="398" rx="6"/></clipPath>
+    <clipPath id="col3"><rect x="560" y="122" width="246" height="398" rx="6"/></clipPath>
+  </defs>
+
+  <rect width="841.89" height="595.28" fill="#FFFFFF"/>
+
+  <!-- TITLE -->
+  <text class="h1" x="36" y="28">AI-Native Operating Map</text>
+  <text class="sub" x="36" y="43">Technical session · work is a pipeline of durable artifacts, not a chat window. The program is company-wide.</text>
+  <text class="sub" x="806" y="28" text-anchor="end">Daroom · September 2026</text>
+
+  <!-- ============ HUB ============ -->
+  <rect x="296" y="54" width="250" height="46" rx="6" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="2"/>
+  <text class="hub" x="421" y="82" text-anchor="middle">AI NATIVE</text>
+
+  <!-- hub arrows into the three lanes -->
+  <path class="conn" d="M340,100 L159,118" marker-end="url(#ag)" stroke="#0E8F6F"/>
+  <path class="conn" d="M421,100 L421,118" marker-end="url(#ao)" stroke="#C2681A"/>
+  <path class="conn" d="M502,100 L683,118" marker-end="url(#ab)" stroke="#1B5FA8"/>
+
+  <!-- ============ COLUMN BACKGROUNDS ============ -->
+  <rect x="36" y="122" width="246" height="398" rx="6" fill="#FAFBFB" stroke="#D5DDE1" stroke-width="0.9"/>
+  <rect x="36" y="122" width="7" height="398" fill="#0E8F6F" clip-path="url(#col1)"/>
+
+  <rect x="298" y="122" width="246" height="398" rx="6" fill="#FFFBF6" stroke="#E8D2B5" stroke-width="0.9"/>
+  <rect x="298" y="122" width="7" height="398" fill="#C2681A" clip-path="url(#col2)"/>
+
+  <rect x="560" y="122" width="246" height="398" rx="6" fill="#F5F8FC" stroke="#C5D4E8" stroke-width="0.9"/>
+  <rect x="560" y="122" width="7" height="398" fill="#1B5FA8" clip-path="url(#col3)"/>
+
+  <!-- ============ COL 1 · HOW WORK RUNS ============ -->
+  <text class="lane" x="52" y="142" fill="#0E8F6F">HOW WORK RUNS</text>
+  <text class="lbl" x="52" y="154">The load-bearing rule, then the scope</text>
+
+  <!-- anti-pattern -->
+  <rect x="50" y="164" width="218" height="72" rx="4" fill="#FDECEA" stroke="#B3261E" stroke-width="1.1"/>
+  <rect x="58" y="174" width="28" height="12" rx="2" fill="#B3261E"/>
+  <text class="stitle" x="72" y="183" text-anchor="middle" fill="#FFFFFF">NO</text>
+  <text class="btitle" x="92" y="183" fill="#8A2A22">Do not use AI as a chatbot</text>
+  <text class="bl" x="58" y="200" fill="#8A2A22">A person opening a window and typing is</text>
+  <text class="bl" x="58" y="211" fill="#8A2A22">AI-assisted. Nothing is captured. Nothing</text>
+  <text class="bl" x="58" y="222" fill="#8A2A22">compounds. The same problem is re-solved next week.</text>
+
+  <path class="conn" d="M159,236 L159,248" marker-end="url(#ag)" stroke="#0E8F6F"/>
+  <rect x="174" y="236" width="46" height="11" fill="#FAFBFB"/>
+  <text class="lbl" x="178" y="245" fill="#0E8F6F">instead</text>
+
+  <!-- agentic workflow -->
+  <rect x="50" y="250" width="218" height="148" rx="4" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="1.3"/>
+  <rect x="58" y="260" width="36" height="12" rx="2" fill="#0E8F6F"/>
+  <text class="stitle" x="76" y="269" text-anchor="middle" fill="#FFFFFF">YES</text>
+  <text class="btitle" x="100" y="269">Agentic Workflow</text>
+  <text class="bl" x="58" y="286">A unit of AI work counts only if all four hold:</text>
+
+  <circle cx="64" cy="304" r="6" fill="#0E8F6F"/>
+  <text class="stitle" x="64" y="306.2" text-anchor="middle" fill="#FFFFFF">1</text>
+  <text class="blb" x="76" y="301">Event-triggered</text>
+  <text class="bl" x="76" y="311">Starts because a system changed — not a prompt.</text>
+
+  <circle cx="64" cy="330" r="6" fill="#0E8F6F"/>
+  <text class="stitle" x="64" y="332.2" text-anchor="middle" fill="#FFFFFF">2</text>
+  <text class="blb" x="76" y="327">Artifact-producing</text>
+  <text class="bl" x="76" y="337">Writes into a system of record. Not a chat log.</text>
+
+  <circle cx="64" cy="356" r="6" fill="#0E8F6F"/>
+  <text class="stitle" x="64" y="358.2" text-anchor="middle" fill="#FFFFFF">3</text>
+  <text class="blb" x="76" y="353">Terminating</text>
+  <text class="bl" x="76" y="363">A defined done / failed condition. No hanging runs.</text>
+
+  <circle cx="64" cy="382" r="6" fill="#0E8F6F"/>
+  <text class="stitle" x="64" y="384.2" text-anchor="middle" fill="#FFFFFF">4</text>
+  <text class="blb" x="76" y="379">Reviewable</text>
+  <text class="bl" x="76" y="389">A named gate before the artifact becomes input.</text>
+
+  <!-- company-wide -->
+  <rect x="50" y="412" width="218" height="94" rx="4" fill="#EFF3F5" stroke="#7A8B94" stroke-width="0.9"/>
+  <text class="stitle" x="58" y="428" fill="#5A6E77">SCOPE</text>
+  <text class="fa" x="58" y="446">فقط وابسته به یک تیم نیست</text>
+  <text class="btitle" x="58" y="462">Not one team’s program</text>
+  <text class="bl" x="58" y="478">Engineering is the worst place to start — coding</text>
+  <text class="bl" x="58" y="489">agents already work. Leverage sits in product,</text>
+  <text class="bl" x="58" y="500">CRM, and the stages before any code is written.</text>
+
+  <!-- ============ COL 2 · PRODUCT TEAM ============ -->
+  <text class="lane" x="314" y="142" fill="#C2681A">تیم محصول  ·  PRODUCT TEAM</text>
+  <text class="lbl" x="314" y="154">Front of the pipeline — where cycle time is longest</text>
+
+  <ellipse cx="421" cy="204" rx="86" ry="38" fill="#FDF1E3" stroke="#C2681A" stroke-width="1.6"/>
+  <text class="fa" x="421" y="200" text-anchor="middle" fill="#8A4A12">کاتالوگ محصول</text>
+  <text class="btitle" x="421" y="216" text-anchor="middle" fill="#8A4A12">Product Catalog</text>
+
+  <path class="conns" d="M421,242 L421,248 L364,248 L364,254" marker-end="url(#ao)" stroke="#C2681A"/>
+  <path class="conns" d="M421,248 L478,248 L478,254" marker-end="url(#ao)" stroke="#C2681A"/>
+
+  <!-- artifact cards row 1 -->
+  <rect x="314" y="256" width="100" height="52" rx="3" fill="#FFFFFF" stroke="#C2681A" stroke-width="0.9"/>
+  <text class="stitle" x="324" y="272" fill="#C2681A">RESEARCH</text>
+  <text class="btitle" x="324" y="286">Research Idea</text>
+  <text class="bl" x="324" y="298">signal → a claim</text>
+
+  <rect x="428" y="256" width="100" height="52" rx="3" fill="#FFFFFF" stroke="#C2681A" stroke-width="0.9"/>
+  <text class="stitle" x="438" y="272" fill="#C2681A">COMPARE</text>
+  <text class="btitle" x="438" y="286">Competitor</text>
+  <text class="bl" x="438" y="298">comparison</text>
+
+  <!-- artifact cards row 2 -->
+  <rect x="314" y="320" width="100" height="52" rx="3" fill="#FFFFFF" stroke="#C2681A" stroke-width="0.9"/>
+  <text class="stitle" x="324" y="336" fill="#C2681A">SHAPE</text>
+  <text class="btitle" x="324" y="350">Edge cases</text>
+  <text class="bl" x="324" y="362">what must not break</text>
+
+  <rect x="428" y="320" width="100" height="52" rx="3" fill="#FFFFFF" stroke="#C2681A" stroke-width="0.9"/>
+  <text class="stitle" x="438" y="336" fill="#C2681A">BRIEF</text>
+  <text class="btitle" x="438" y="350">Design Brief</text>
+  <text class="bl" x="438" y="362">precise enough to build</text>
+
+  <path class="conns" d="M364,308 L364,318" marker-end="url(#ao)" stroke="#C2681A"/>
+  <path class="conns" d="M478,308 L478,318" marker-end="url(#ao)" stroke="#C2681A"/>
+
+  <path class="conn" d="M364,372 L364,388" marker-end="url(#ao)" stroke="#C2681A"/>
+  <path class="conn" d="M478,372 L478,388" marker-end="url(#ao)" stroke="#C2681A"/>
+  <path class="conn" d="M364,388 L478,388"/>
+
+  <!-- jira ticket — the handoff -->
+  <rect x="314" y="396" width="214" height="88" rx="4" fill="#FDF1E3" stroke="#C2681A" stroke-width="1.8"/>
+  <text class="stitle" x="324" y="414" fill="#8A4A12">HANDOFF INTO DELIVERY</text>
+  <text class="btitle" x="324" y="432" fill="#8A4A12">Jira ticket</text>
+  <text class="bl" x="324" y="448">The catalog’s four artifacts collapse into one</text>
+  <text class="bl" x="324" y="459">work object. This is the commitment gate —</text>
+  <text class="bl" x="324" y="470">after this, engineering’s existing process runs.</text>
+
+  <!-- dotted handoff toward automation/jira tool -->
+  <path class="conn" d="M528,440 L560,440" stroke="#C2681A" stroke-dasharray="3 2.5" marker-end="url(#ao)"/>
+
+  <!-- ============ COL 3 · AUTOMATION ============ -->
+  <text class="lane" x="576" y="142" fill="#1B5FA8">AUTOMATION</text>
+  <text class="lbl" x="576" y="154">Same model, two operating surfaces</text>
+
+  <!-- CRM -->
+  <rect x="576" y="164" width="100" height="58" rx="4" fill="#F3EDF8" stroke="#6B4C9A" stroke-width="1.1"/>
+  <text class="stitle" x="586" y="180" fill="#6B4C9A">CRM تیم</text>
+  <text class="btitle" x="586" y="196" fill="#4E3474">CRM team</text>
+  <text class="bl" x="586" y="210">journeys · segments</text>
+
+  <!-- engineering -->
+  <rect x="688" y="164" width="102" height="58" rx="4" fill="#E7F0FA" stroke="#1B5FA8" stroke-width="1.3"/>
+  <text class="stitle" x="698" y="180" fill="#1B5FA8">تیم فنی</text>
+  <text class="btitle" x="698" y="196">Engineering</text>
+  <text class="bl" x="698" y="210">build · verify · release</text>
+
+  <path class="conn" d="M739,222 L739,236" marker-end="url(#ab)" stroke="#1B5FA8"/>
+
+  <!-- tools parent -->
+  <rect x="576" y="238" width="214" height="266" rx="4" fill="#FFFFFF" stroke="#1B5FA8" stroke-width="1"/>
+  <text class="stitle" x="586" y="256" fill="#1B5FA8">ابزارها  ·  TOOLS</text>
+  <text class="bl" x="586" y="270">Agents write into these. Humans still own the gates.</text>
+
+  <!-- tool chips -->
+  <rect x="586" y="282" width="60" height="28" rx="3" fill="#EFF3F5" stroke="#7A8B94" stroke-width="0.8"/>
+  <text class="chip" x="616" y="300" text-anchor="middle">Email</text>
+
+  <rect x="653" y="282" width="60" height="28" rx="3" fill="#EFF3F5" stroke="#7A8B94" stroke-width="0.8"/>
+  <text class="chip" x="683" y="300" text-anchor="middle">Figma</text>
+
+  <rect x="720" y="282" width="58" height="28" rx="3" fill="#FDF1E3" stroke="#C2681A" stroke-width="0.8"/>
+  <text class="chip" x="749" y="300" text-anchor="middle">Jira</text>
+
+  <rect x="586" y="318" width="60" height="28" rx="3" fill="#EFF3F5" stroke="#7A8B94" stroke-width="0.8"/>
+  <text class="chip" x="616" y="336" text-anchor="middle">Sentry</text>
+
+  <rect x="653" y="318" width="60" height="28" rx="3" fill="#EFF3F5" stroke="#7A8B94" stroke-width="0.8"/>
+  <text class="chip" x="683" y="336" text-anchor="middle">Rocket.Chat</text>
+
+  <text class="lbl" x="586" y="360">Git is the engineering system of record</text>
+
+  <!-- git card -->
+  <rect x="586" y="368" width="194" height="122" rx="3" fill="#E7F0FA" stroke="#1B5FA8" stroke-width="1.1"/>
+  <text class="btitle" x="598" y="388">Git</text>
+  <text class="bl" x="598" y="402">branch + merge request from the ticket</text>
+
+  <path class="conn" d="M598,410 L598,422" marker-end="url(#ao)" stroke="#C2681A"/>
+  <rect x="608" y="422" width="160" height="26" rx="3" fill="#FDF1E3" stroke="#C2681A" stroke-width="0.9"/>
+  <text class="chip" x="618" y="439" fill="#8A4A12">Code Review  ·  human gate</text>
+
+  <path class="conn" d="M598,448 L598,460" marker-end="url(#a)"/>
+  <rect x="608" y="460" width="160" height="18" rx="3" fill="#EFF3F5" stroke="#7A8B94" stroke-width="0.8"/>
+  <text class="chip" x="618" y="473">CI / CD  ·  build + tests on every MR</text>
+
+  <!-- ============ FOOTER ============ -->
+  <line x1="36" y1="536" x2="806" y2="536" stroke="#D5DDE1" stroke-width="0.8"/>
+
+  <rect x="36" y="546" width="10" height="10" rx="1.5" fill="#FDECEA" stroke="#B3261E" stroke-width="1"/>
+  <text class="lbl" x="52" y="554">Anti-pattern</text>
+
+  <rect x="126" y="546" width="10" height="10" rx="1.5" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="1"/>
+  <text class="lbl" x="142" y="554">Agentic rule</text>
+
+  <rect x="214" y="546" width="10" height="10" rx="1.5" fill="#FDF1E3" stroke="#C2681A" stroke-width="1"/>
+  <text class="lbl" x="230" y="554">Product / human gate</text>
+
+  <rect x="340" y="546" width="10" height="10" rx="1.5" fill="#E7F0FA" stroke="#1B5FA8" stroke-width="1"/>
+  <text class="lbl" x="356" y="554">Automation / engineering</text>
+
+  <rect x="486" y="546" width="10" height="10" rx="1.5" fill="#F3EDF8" stroke="#6B4C9A" stroke-width="1"/>
+  <text class="lbl" x="502" y="554">CRM</text>
+
+  <rect x="540" y="546" width="10" height="10" rx="1.5" fill="#EFF3F5" stroke="#7A8B94" stroke-width="1"/>
+  <text class="lbl" x="556" y="554">System of record</text>
+
+  <text class="foot" x="806" y="554" text-anchor="end">From the whiteboard · same visual language as the workflow sheets</text>
+</svg>
+</body>
+</html>

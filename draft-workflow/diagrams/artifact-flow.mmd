@@ -1,0 +1,9 @@
+graph LR
+  Ctx[Drive context] --> Ticket[DART ticket]
+  Rec[Decision Record] --> Ticket
+  Skill[Skills in git] --> Ticket
+  Ticket --> Run[Agent run plus trace]
+  Run --> MR[MR plus evidence]
+  MR --> Eval[Golden bench]
+  Kick[CTO kickback] --> Skill
+  Eval --> Skill

@@ -1,0 +1,11 @@
+graph LR
+  A[Signal] --> B[Insight]
+  B --> C{Decision gate}
+  C -->|park or drop| Z[Off path]
+  C -->|commit| D[Specification]
+  D --> E{CTO gate}
+  E -->|needs confirm| F[Blocked]
+  E -->|approve| G[Implementation]
+  G --> H[Verification]
+  H --> I[Learning]
+  I --> A

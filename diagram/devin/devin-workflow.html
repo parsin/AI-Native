@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Devin Workflow and Pipelines</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  svg { display: block; width: 297mm; height: 210mm; }
+  text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #1A2B32; }
+  .h1 { font-size: 16.5px; font-weight: 700; letter-spacing: -0.2px; }
+  .sub { font-size: 8.3px; fill: #5A6E77; }
+  .stitle { font-size: 6.4px; font-weight: 700; letter-spacing: 0.55px; }
+  .btitle { font-size: 8.2px; font-weight: 700; letter-spacing: 0.2px; }
+  .bl { font-size: 6px; fill: #3D5158; }
+  .sname { font-size: 7.1px; font-weight: 700; }
+  .sq { font-size: 5.3px; fill: #6C7F87; }
+  .ptitle { font-size: 6.9px; font-weight: 700; letter-spacing: 0.5px; }
+  .pl { font-size: 5.8px; fill: #3D5158; }
+  .plb { font-size: 5.8px; font-weight: 700; }
+  .lbl { font-size: 6px; fill: #44565E; }
+  .foot { font-size: 6px; fill: #7A8B94; }
+  .gnum { font-size: 5.4px; font-weight: 700; fill: #FFFFFF; }
+  .arc { font-size: 5.3px; fill: #5A6E77; }
+  .conn { fill: none; stroke: #44565E; stroke-width: 0.9; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 841.89 595.28" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L7,4 L0,7 z" fill="#44565E"/>
+    </marker>
+    <marker id="g" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L7,4 L0,7 z" fill="#0E8F6F"/>
+    </marker>
+    <marker id="o" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L7,4 L0,7 z" fill="#C2681A"/>
+    </marker>
+  </defs>
+
+  <rect width="841.89" height="595.28" fill="#FFFFFF"/>
+
+  <!-- TITLE -->
+  <text class="h1" x="44" y="26">Devin — workflow and pipelines</text>
+  <text class="sub" x="44" y="40">A session is the unit of work. Automations start it. Playbooks say how. A PR with evidence is what comes back.</text>
+
+  <rect x="628" y="12" width="170" height="34" rx="3" fill="#FDF1E3" stroke="#C2681A" stroke-width="1"/>
+  <text class="stitle" x="638" y="24" fill="#8A4A12">HUMAN GATE · merge &amp; deploy</text>
+  <text class="bl" x="638" y="35" fill="#8A4A12">Devin does not decide what to work on.</text>
+  <text class="bl" x="638" y="43" fill="#8A4A12">Mechanical fixes: no human in the loop.</text>
+
+  <!-- ========== CONTEXT ========== -->
+  <text class="stitle" x="44" y="60" fill="#5A6E77">ALWAYS-ON CONTEXT — loaded into every session, not the work itself</text>
+
+  <rect x="44" y="68" width="140" height="44" rx="3" fill="#EFF3F5" stroke="#7A8B94" stroke-width="0.9"/>
+  <text class="btitle" x="54" y="84">BLUEPRINT → SNAPSHOT</text>
+  <text class="bl" x="54" y="96">YAML in, frozen VM image out</text>
+  <text class="bl" x="54" y="105">session boots a fresh copy</text>
+
+  <path class="conn" d="M184,90 L194,90" marker-end="url(#a)"/>
+
+  <rect x="198" y="68" width="122" height="44" rx="3" fill="#EFF3F5" stroke="#7A8B94" stroke-width="0.9"/>
+  <text class="btitle" x="208" y="84">KNOWLEDGE</text>
+  <text class="bl" x="208" y="96">short notes, retrieved by trigger</text>
+  <text class="bl" x="208" y="105">conventions · pin to a repo</text>
+
+  <path class="conn" d="M320,90 L330,90" marker-end="url(#a)"/>
+
+  <rect x="334" y="68" width="140" height="44" rx="3" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="1"/>
+  <text class="btitle" x="344" y="84">PLAYBOOK  !macro</text>
+  <text class="bl" x="344" y="96">procedure · specs · forbidden</text>
+  <text class="bl" x="344" y="105">how to do one repeated task</text>
+
+  <path class="conn" d="M474,90 L484,90" marker-end="url(#a)"/>
+
+  <rect x="488" y="68" width="122" height="44" rx="3" fill="#EFF3F5" stroke="#7A8B94" stroke-width="0.9"/>
+  <text class="btitle" x="498" y="84">SKILLS · AGENTS.md</text>
+  <text class="bl" x="498" y="96">SKILL.md lives in the repo</text>
+  <text class="bl" x="498" y="105">e.g. deterministic login</text>
+
+  <path class="conn" d="M610,90 L620,90" marker-end="url(#a)"/>
+
+  <rect x="624" y="68" width="174" height="44" rx="3" fill="#EFF3F5" stroke="#7A8B94" stroke-width="0.9"/>
+  <text class="btitle" x="634" y="84">ASK DEVIN · DEEPWIKI</text>
+  <text class="bl" x="634" y="96">indexed repo Q&amp;A and diagrams</text>
+  <text class="bl" x="634" y="105">grounds the session prompt first</text>
+
+  <!-- ========== TRIGGERS + AUTOMATION (same row) ========== -->
+  <text class="stitle" x="44" y="132" fill="#5A6E77">TRIGGERS — Cognition, May 2026: more sessions start asynchronously than in the web app</text>
+
+  <rect x="44" y="140" width="86" height="38" rx="3" fill="#EFF3F5" stroke="#7A8B94" stroke-width="0.9"/>
+  <text class="sname" x="87" y="156" text-anchor="middle">Human</text>
+  <text class="sq" x="87" y="168" text-anchor="middle">web · Slack · CLI</text>
+
+  <rect x="138" y="140" width="86" height="38" rx="3" fill="#EFF3F5" stroke="#7A8B94" stroke-width="0.9"/>
+  <text class="sname" x="181" y="156" text-anchor="middle">Ticket</text>
+  <text class="sq" x="181" y="168" text-anchor="middle">Linear / Jira label</text>
+
+  <rect x="232" y="140" width="86" height="38" rx="3" fill="#EFF3F5" stroke="#7A8B94" stroke-width="0.9"/>
+  <text class="sname" x="275" y="156" text-anchor="middle">Signal</text>
+  <text class="sq" x="275" y="168" text-anchor="middle">Sentry · CI · deploy</text>
+
+  <rect x="326" y="140" width="86" height="38" rx="3" fill="#EFF3F5" stroke="#7A8B94" stroke-width="0.9"/>
+  <text class="sname" x="369" y="156" text-anchor="middle">Schedule</text>
+  <text class="sq" x="369" y="168" text-anchor="middle">cron · daily audit</text>
+
+  <rect x="420" y="140" width="86" height="38" rx="3" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="0.9"/>
+  <text class="sname" x="463" y="156" text-anchor="middle">Parent Devin</text>
+  <text class="sq" x="463" y="168" text-anchor="middle">spawns children</text>
+
+  <path class="conn" d="M130,159 L138,159" marker-end="url(#a)"/>
+  <path class="conn" d="M224,159 L232,159" marker-end="url(#a)"/>
+  <path class="conn" d="M318,159 L326,159" marker-end="url(#a)"/>
+  <path class="conn" d="M412,159 L420,159" marker-end="url(#a)"/>
+  <path class="conn" d="M506,159 L520,159" marker-end="url(#g)"/>
+
+  <rect x="524" y="140" width="274" height="38" rx="3" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="1"/>
+  <text class="btitle" x="534" y="155">AUTOMATION</text>
+  <text class="bl" x="534" y="168">trigger + conditions + action · start session · message a live session · triage monitor</text>
+
+  <text class="arc" x="44" y="190">Linear/Jira: edge detection — fires when a ticket becomes matching, not on the existing backlog. Sentry gallery: e.g. new issue, 50+ events in 1 hour.</text>
+
+  <!-- ========== SESSION SPINE ========== -->
+  <text class="stitle" x="44" y="210" fill="#0E8F6F">SESSION SPINE — every pipeline uses this</text>
+
+  <rect x="44" y="218" width="108" height="50" rx="3" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="1"/>
+  <text class="sname" x="98" y="236" text-anchor="middle">1  Boot</text>
+  <text class="sq" x="98" y="248" text-anchor="middle">fresh VM from snapshot</text>
+  <text class="sq" x="98" y="258" text-anchor="middle">security profile applies</text>
+
+  <path class="conn" d="M152,243 L164,243" marker-end="url(#a)"/>
+
+  <rect x="168" y="218" width="108" height="50" rx="3" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="1"/>
+  <text class="sname" x="222" y="236" text-anchor="middle">2  Load</text>
+  <text class="sq" x="222" y="248" text-anchor="middle">Knowledge · playbook</text>
+  <text class="sq" x="222" y="258" text-anchor="middle">skills · MCP · secrets</text>
+
+  <path class="conn" d="M276,243 L288,243" marker-end="url(#a)"/>
+
+  <rect x="292" y="218" width="108" height="50" rx="3" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="1"/>
+  <text class="sname" x="346" y="236" text-anchor="middle">3  Plan</text>
+  <text class="sq" x="346" y="248" text-anchor="middle">search repo, write plan</text>
+  <text class="sq" x="346" y="258" text-anchor="middle">may generate the prompt</text>
+
+  <path class="conn" d="M400,243 L412,243" marker-end="url(#a)"/>
+
+  <rect x="416" y="218" width="108" height="50" rx="3" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="1"/>
+  <text class="sname" x="470" y="236" text-anchor="middle">4  Act</text>
+  <text class="sq" x="470" y="248" text-anchor="middle">shell · editor · browser</text>
+  <text class="sq" x="470" y="258" text-anchor="middle">optional child VMs</text>
+
+  <path class="conn" d="M524,243 L536,243" marker-end="url(#a)"/>
+
+  <rect x="540" y="218" width="108" height="50" rx="3" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="1"/>
+  <text class="sname" x="594" y="236" text-anchor="middle">5  Deliver</text>
+  <text class="sq" x="594" y="248" text-anchor="middle">PR or stacked PRs</text>
+  <text class="sq" x="594" y="258" text-anchor="middle">comment on ticket / Slack</text>
+
+  <path class="conn" d="M648,243 L660,243" marker-end="url(#g)"/>
+
+  <rect x="664" y="218" width="134" height="50" rx="3" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="1"/>
+  <text class="sname" x="731" y="236" text-anchor="middle">6  Learn</text>
+  <text class="sq" x="731" y="248" text-anchor="middle">Session Insights</text>
+  <text class="sq" x="731" y="258" text-anchor="middle">patch playbook &amp; Knowledge</text>
+
+  <!-- automation starts a session on the spine -->
+  <path class="conn" d="M661,178 L661,218" marker-end="url(#g)" stroke="#0E8F6F"/>
+  <text class="arc" x="668" y="200" fill="#0E8F6F">starts a session</text>
+
+  <!-- ========== DELIVERY / AGENT LOOP ========== -->
+  <text class="stitle" x="44" y="284" fill="#0E8F6F">AGENT LOOP — write, catch, fix, then a human reads the diff</text>
+
+  <rect x="44" y="296" width="118" height="50" rx="3" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="1"/>
+  <text class="sname" x="103" y="314" text-anchor="middle">PR opened</text>
+  <text class="sq" x="103" y="326" text-anchor="middle">link Sentry / ticket in body</text>
+  <text class="sq" x="103" y="336" text-anchor="middle">or a GitHub stacked series</text>
+
+  <path class="conn" d="M162,321 L174,321" marker-end="url(#a)"/>
+
+  <rect x="178" y="296" width="118" height="50" rx="3" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="1"/>
+  <text class="sname" x="237" y="314" text-anchor="middle">Devin Review</text>
+  <text class="sq" x="237" y="326" text-anchor="middle">grouped diff · Bug Catcher</text>
+  <text class="sq" x="237" y="336" text-anchor="middle">confidence-labeled findings</text>
+
+  <path class="conn" d="M296,321 L308,321" marker-end="url(#a)"/>
+
+  <rect x="312" y="296" width="132" height="50" rx="3" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="1"/>
+  <text class="sname" x="378" y="314" text-anchor="middle">Autofix until CI green</text>
+  <text class="sq" x="378" y="326" text-anchor="middle">linter · CI · scanner comments</text>
+  <text class="sq" x="378" y="336" text-anchor="middle">no human for mechanical fixes</text>
+
+  <path class="conn" d="M444,321 L456,321" marker-end="url(#a)"/>
+
+  <rect x="460" y="296" width="132" height="50" rx="3" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="1"/>
+  <text class="sname" x="526" y="314" text-anchor="middle">Test mode + evidence</text>
+  <text class="sq" x="526" y="326" text-anchor="middle">plan grounded in source</text>
+  <text class="sq" x="526" y="336" text-anchor="middle">assert, then screenshot + video</text>
+
+  <path class="conn" d="M592,321 L604,321" marker-end="url(#o)"/>
+
+  <rect x="608" y="296" width="190" height="50" rx="3" fill="#FDF1E3" stroke="#C2681A" stroke-width="1.8"/>
+  <text class="sname" x="703" y="314" text-anchor="middle" fill="#8A4A12">Human review · merge · deploy</text>
+  <text class="sq" x="703" y="326" text-anchor="middle">architecture · product · domain</text>
+  <text class="sq" x="703" y="336" text-anchor="middle">incident decisions stay human</text>
+  <circle cx="786" cy="304" r="6" fill="#C2681A"/>
+  <text class="gnum" x="786" y="306.2" text-anchor="middle">1</text>
+
+  <!-- loop arrow autofix back to review -->
+  <path class="conn" d="M378,346 L378,358 L237,358 L237,346" marker-end="url(#g)" stroke="#0E8F6F"/>
+  <text class="arc" x="308" y="356" text-anchor="middle" fill="#0E8F6F">bot comments → fix → re-review</text>
+
+  <path class="conn" d="M594,268 L594,292 L103,292 L103,296" marker-end="url(#a)"/>
+
+  <!-- ========== THREE PIPELINES ========== -->
+  <text class="stitle" x="44" y="380" fill="#5A6E77">THREE PIPELINES THAT SIT ON THE SPINE</text>
+
+  <!-- Panel 1 Ticket -->
+  <rect x="44" y="388" width="246" height="132" rx="3" fill="#FAFBFB" stroke="#D5DDE1" stroke-width="0.9"/>
+  <text class="ptitle" x="56" y="404">TICKET CHAIN  ·  Linear / Jira</text>
+  <text class="pl" x="56" y="416" fill="#7A8B94">Two playbooks so the team can stop at triage.</text>
+
+  <rect x="56" y="424" width="70" height="28" rx="2" fill="#EFF3F5" stroke="#7A8B94" stroke-width="0.8"/>
+  <text class="plb" x="91" y="436" text-anchor="middle">Bug label</text>
+  <text class="pl" x="91" y="446" text-anchor="middle">edge trigger</text>
+
+  <path class="conn" d="M126,438 L136,438" marker-end="url(#a)"/>
+
+  <rect x="140" y="424" width="70" height="28" rx="2" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="0.8"/>
+  <text class="plb" x="175" y="436" text-anchor="middle">!triage-bug</text>
+  <text class="pl" x="175" y="446" text-anchor="middle">root cause</text>
+
+  <path class="conn" d="M210,438 L220,438" marker-end="url(#a)"/>
+
+  <rect x="224" y="424" width="54" height="28" rx="2" fill="#EFF3F5" stroke="#7A8B94" stroke-width="0.8"/>
+  <text class="plb" x="251" y="436" text-anchor="middle">label</text>
+  <text class="pl" x="251" y="446" text-anchor="middle">outcome</text>
+
+  <text class="pl" x="56" y="468">Writes back on the ticket. Outcome labels:</text>
+  <text class="plb" x="56" y="480">Clear Fix</text>
+  <text class="pl" x="108" y="480">→ second session  !fix-bug  → PR + test</text>
+  <text class="plb" x="56" y="492">Needs Review</text>
+  <text class="pl" x="128" y="492">→ human.   Lacking Context → stop.</text>
+  <text class="pl" x="56" y="506">Follow-up comments stay in the same session.</text>
+
+  <!-- Panel 2 Auto-Triage -->
+  <rect x="300" y="388" width="246" height="132" rx="3" fill="#FAFBFB" stroke="#D5DDE1" stroke-width="0.9"/>
+  <text class="ptitle" x="312" y="404">AUTO-TRIAGE  ·  parent / child</text>
+  <text class="pl" x="312" y="416" fill="#7A8B94">Untrusted input. Extra sandbox. Slack-first.</text>
+
+  <rect x="312" y="424" width="100" height="40" rx="2" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="0.8"/>
+  <text class="plb" x="362" y="440" text-anchor="middle">Parent Devin</text>
+  <text class="pl" x="362" y="452" text-anchor="middle">filter · dedupe · route</text>
+
+  <path class="conn" d="M412,444 L424,444" marker-end="url(#a)"/>
+
+  <rect x="428" y="424" width="106" height="40" rx="2" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="0.8"/>
+  <text class="plb" x="481" y="440" text-anchor="middle">Child session</text>
+  <text class="pl" x="481" y="452" text-anchor="middle">diagnose · tag owner</text>
+
+  <text class="plb" x="312" y="480">Scratchpad</text>
+  <text class="pl" x="312" y="492">routing table · duplicates · recent items</text>
+  <text class="pl" x="312" y="504">Correction in-thread updates the next run.</text>
+  <text class="pl" x="312" y="514">Clear fix → PR. Else tag a human.</text>
+
+  <!-- Panel 3 Sentry / learn -->
+  <rect x="556" y="388" width="242" height="132" rx="3" fill="#FAFBFB" stroke="#D5DDE1" stroke-width="0.9"/>
+  <text class="ptitle" x="568" y="404">SENTRY / SIGNAL  ·  API + MCP</text>
+  <text class="pl" x="568" y="416" fill="#7A8B94">Webhook → POST /sessions as a service user.</text>
+
+  <text class="pl" x="568" y="432">1. Alert crosses a threshold</text>
+  <text class="pl" x="568" y="444">2. MCP pulls stack, breadcrumbs, release</text>
+  <text class="pl" x="568" y="456">3. Fix matching repo patterns</text>
+  <text class="pl" x="568" y="468">4. Regression test + PR linking Sentry</text>
+
+  <text class="plb" x="568" y="486">Weekly schedule — the learning job</text>
+  <text class="pl" x="568" y="498">tag filter: merged vs closed vs ignored</text>
+  <text class="pl" x="568" y="510">reviewer comments → playbook / Knowledge</text>
+
+  <!-- FOOTER -->
+  <line x1="44" y1="534" x2="798" y2="534" stroke="#D5DDE1" stroke-width="0.8"/>
+
+  <rect x="44" y="544" width="9" height="9" rx="1.5" fill="#E8F5F1" stroke="#0E8F6F" stroke-width="1"/>
+  <text class="lbl" x="58" y="551">Agent / automation</text>
+
+  <rect x="168" y="544" width="9" height="9" rx="1.5" fill="#FDF1E3" stroke="#C2681A" stroke-width="1"/>
+  <text class="lbl" x="182" y="551">Human decision</text>
+
+  <rect x="278" y="544" width="9" height="9" rx="1.5" fill="#EFF3F5" stroke="#7A8B94" stroke-width="1"/>
+  <text class="lbl" x="292" y="551">System of record / context</text>
+
+  <text class="foot" x="798" y="551" text-anchor="end">Cognition · Devin · from docs.devin.ai and engineering blogs · September 2026</text>
+</svg>
+</body>
+</html>
